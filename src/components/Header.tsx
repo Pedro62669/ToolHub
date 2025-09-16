@@ -2,7 +2,11 @@ import { Button } from '@/components/ui/button';
 import { Link, useLocation } from 'react-router-dom';
 import { Settings, Home, Plus } from 'lucide-react';
 
-const Header = () => {
+interface HeaderProps {
+  onNewTool?: () => void;
+}
+
+const Header = ({ onNewTool }: HeaderProps) => {
   const location = useLocation();
   const isAdmin = location.pathname.startsWith('/admin');
 
@@ -47,7 +51,10 @@ const Header = () => {
             )}
 
             {isAdmin && (
-              <Button className="bg-gradient-primary shadow-card flex items-center space-x-2">
+              <Button 
+                onClick={onNewTool}
+                className="bg-gradient-primary shadow-card flex items-center space-x-2"
+              >
                 <Plus className="w-4 h-4" />
                 <span>Nova Ferramenta</span>
               </Button>

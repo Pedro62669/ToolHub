@@ -4,6 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Header from '@/components/Header';
+import ToolDialog from '@/components/ToolDialog';
 import { mockTools, categories } from '@/data/mockData';
 import { Tool } from '@/types/tool';
 import { Edit, Trash2, Plus, Search } from 'lucide-react';
@@ -12,6 +13,8 @@ import { useToast } from '@/hooks/use-toast';
 const Admin = () => {
   const [tools, setTools] = useState<Tool[]>(mockTools);
   const [searchTerm, setSearchTerm] = useState('');
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingTool, setEditingTool] = useState<Tool | undefined>();
   const { toast } = useToast();
 
   const filteredTools = tools.filter(tool => 
@@ -19,18 +22,49 @@ const Admin = () => {
     tool.description.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const handleEdit = (toolId: string) => {
-    toast({
-      title: "Editar ferramenta",
-      description: "Funcionalidade em desenvolvimento",
-    });
+  const handleEdit = (tool: Tool) => {
+    setEditingTool(tool);
+    setDialogOpen(true);
+  };
+
+  const handleNew = () => {
+    setEditingTool(undefined);
+    setDialogOpen(true);
+  };
+
+  const handleSubmit = (data: any) => {
+    if (editingTool) {
+      // Editar ferramenta existente
+      setTools(prev => prev.map(tool => 
+        tool.id === editingTool.id 
+          ? { ...tool, ...data, id: editingTool.id, createdAt: tool.createdAt }
+          : tool
+      ));
+      toast({
+        title: "Ferramenta atualizada",
+        description: `${data.name} foi atualizada com sucesso`,
+      });
+    } else {
+      // Criar nova ferramenta
+      const newTool: Tool = {
+        ...data,
+        id: Date.now().toString(),
+        createdAt: new Date().toISOString().split('T')[0],
+      };
+      setTools(prev => [newTool, ...prev]);
+      toast({
+        title: "Ferramenta cadastrada",
+        description: `${data.name} foi cadastrada com sucesso`,
+      });
+    }
   };
 
   const handleDelete = (toolId: string) => {
+    const tool = tools.find(t => t.id === toolId);
     setTools(prev => prev.filter(tool => tool.id !== toolId));
     toast({
       title: "Ferramenta removida",
-      description: "A ferramenta foi removida com sucesso",
+      description: `${tool?.name} foi removida com sucesso`,
     });
   };
 
@@ -40,7 +74,7 @@ const Admin = () => {
 
   return (
     <div className="min-h-screen bg-gradient-subtle">
-      <Header />
+      <Header onNewTool={handleNew} />
       
       <main className="container mx-auto px-4 py-8">
         {/* Admin Header */}
@@ -105,7 +139,10 @@ const Admin = () => {
           <CardHeader>
             <CardTitle className="flex items-center justify-between">
               <span>Ferramentas Cadastradas</span>
-              <Button className="bg-gradient-primary shadow-card">
+              <Button 
+                onClick={handleNew}
+                className="bg-gradient-primary shadow-card"
+              >
                 <Plus className="w-4 h-4 mr-2" />
                 Nova Ferramenta
               </Button>
@@ -152,7 +189,7 @@ const Admin = () => {
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => handleEdit(tool.id)}
+                        onClick={() => handleEdit(tool)}
                       >
                         <Edit className="w-4 h-4" />
                       </Button>
@@ -180,6 +217,13 @@ const Admin = () => {
             </div>
           </CardContent>
         </Card>
+
+        <ToolDialog
+          open={dialogOpen}
+          onOpenChange={setDialogOpen}
+          tool={editingTool}
+          onSubmit={handleSubmit}
+        />
       </main>
     </div>
   );
