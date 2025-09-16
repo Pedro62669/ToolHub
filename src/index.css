@@ -8,42 +8,43 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 248 250 252;
-    --foreground: 215 28% 17%;
+    --background: 48 100% 98%;
+    --foreground: 32 69% 25%;
 
     --card: 0 0% 100%;
-    --card-foreground: 215 28% 17%;
+    --card-foreground: 32 69% 25%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 215 28% 17%;
+    --popover-foreground: 32 69% 25%;
 
-    --primary: 217 91% 60%;
+    --primary: 37 100% 44%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 213 93% 68%;
+    --primary-glow: 54 100% 44%;
 
-    --secondary: 244 25% 97%;
-    --secondary-foreground: 215 28% 17%;
+    --secondary: 32 69% 63%;
+    --secondary-foreground: 32 69% 25%;
 
-    --muted: 244 25% 97%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 48 50% 95%;
+    --muted-foreground: 32 30% 50%;
 
-    --accent: 213 93% 95%;
-    --accent-foreground: 217 91% 60%;
+    --accent: 81 88% 44%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 21 100% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 23% 88%;
-    --input: 220 23% 95%;
-    --ring: 217 91% 60%;
+    --border: 48 30% 85%;
+    --input: 48 30% 92%;
+    --ring: 37 100% 44%;
 
     --radius: 0.75rem;
 
-    /* Custom design tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
-    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
-    --shadow-card: 0 4px 6px -1px hsl(var(--primary) / 0.1), 0 2px 4px -1px hsl(var(--primary) / 0.06);
-    --shadow-elevated: 0 10px 15px -3px hsl(var(--primary) / 0.1), 0 4px 6px -2px hsl(var(--primary) / 0.05);
+    /* Custom design tokens with new palette */
+    --gradient-primary: linear-gradient(135deg, hsl(37 100% 44%), hsl(54 100% 44%));
+    --gradient-accent: linear-gradient(135deg, hsl(81 88% 44%), hsl(123 47% 33%));
+    --gradient-subtle: linear-gradient(180deg, hsl(48 100% 98%), hsl(48 50% 95%));
+    --shadow-card: 0 4px 6px -1px hsl(37 100% 44% / 0.15), 0 2px 4px -1px hsl(37 100% 44% / 0.1);
+    --shadow-elevated: 0 10px 15px -3px hsl(37 100% 44% / 0.2), 0 4px 6px -2px hsl(37 100% 44% / 0.15);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     --sidebar-background: 0 0% 98%;

@@ -1,11 +1,11 @@
 import { Tool, Category } from '@/types/tool';
 
 export const categories: Category[] = [
-  { id: 'development', name: 'Desenvolvimento', icon: '💻', color: 'hsl(217 91% 60%)' },
-  { id: 'design', name: 'Design', icon: '🎨', color: 'hsl(142 71% 45%)' },
-  { id: 'productivity', name: 'Produtividade', icon: '⚡', color: 'hsl(45 93% 47%)' },
-  { id: 'communication', name: 'Comunicação', icon: '💬', color: 'hsl(258 90% 66%)' },
-  { id: 'system', name: 'Sistema', icon: '🔧', color: 'hsl(0 84% 60%)' },
+  { id: 'development', name: 'Desenvolvimento', icon: '💻', color: 'hsl(37, 100%, 44%)' },
+  { id: 'design', name: 'Design', icon: '🎨', color: 'hsl(81, 88%, 44%)' },
+  { id: 'productivity', name: 'Produtividade', icon: '⚡', color: 'hsl(54, 100%, 44%)' },
+  { id: 'communication', name: 'Comunicação', icon: '💬', color: 'hsl(21, 100%, 45%)' },
+  { id: 'system', name: 'Sistema', icon: '🔧', color: 'hsl(123, 47%, 33%)' },
 ];
 
 export const mockTools: Tool[] = [
