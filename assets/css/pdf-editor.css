@@ -1,0 +1,874 @@
+/* PDF Editor Visual Interface */
+.pdf-editor-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Prevenir comportamentos indesejados */
+.pdf-editor-container * {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pdf-editor-container button {
+    outline: none !important;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Toolbar */
+.pdf-toolbar {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-bottom: none;
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+    gap: 12px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 100; /* Aumentado para ficar acima do overlay de loading */
+    min-height: 72px;
+    overflow: visible;
+}
+
+.pdf-toolbar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+}
+
+.tool-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 8px;
+}
+
+.tool-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(255,255,255,0.3);
+    margin: 0 8px;
+}
+
+.tool-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 14px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Prevenir scroll em todos os botões */
+.pdf-toolbar button,
+.page-nav button,
+.tool-btn {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    outline: none;
+}
+
+.tool-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+    transform: scale(0);
+    transition: transform 0.3s ease;
+}
+
+.tool-btn:hover::before {
+    transform: scale(1);
+}
+
+.tool-btn:hover {
+    background: rgba(255,255,255,0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.tool-btn.active {
+    background: rgba(255,255,255,0.35);
+    border-color: rgba(255,255,255,0.5);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3), inset 0 1px 3px rgba(255,255,255,0.3);
+    transform: scale(1.05);
+}
+
+.tool-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+}
+
+.tool-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.tool-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Estilo para botões com emojis */
+.tool-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 16px;
+    position: relative;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Botão com texto - para botões que contêm texto além de ícones */
+.tool-btn-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 80px;
+    height: 40px;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 13px;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.tool-btn-text::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+    transform: scale(0);
+    transition: transform 0.3s ease;
+}
+
+.tool-btn-text:hover::before {
+    transform: scale(1);
+}
+
+.tool-btn-text:hover {
+    background: rgba(255,255,255,0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.tool-btn-text.active {
+    background: rgba(255,255,255,0.35);
+    border-color: rgba(255,255,255,0.5);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3), inset 0 1px 3px rgba(255,255,255,0.3);
+    transform: scale(1.05);
+}
+
+.tool-btn-text.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+}
+
+.tool-btn-text:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.tool-btn-text svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* Controles */
+.input-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: white;
+    font-size: 14px;
+}
+
+input[type="color"] {
+    width: 40px;
+    height: 40px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+input[type="color"]:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+input[type="range"] {
+    width: 80px;
+    height: 4px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 2px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+
+/* Controle de opacidade específico para caneta */
+#pdf-pen-opacity {
+    width: 60px;
+    background: rgba(255,255,255,0.2);
+}
+
+#pdf-pen-opacity::-webkit-slider-thumb {
+    background: rgba(255,255,255,0.8);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+#pdf-font-size {
+    padding: 4px 8px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 14px;
+    height: 32px;
+}
+
+.zoom-level {
+    color: white;
+    font-weight: 600;
+    margin-left: 8px;
+    min-width: 60px;
+    background: rgba(255,255,255,0.2);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+/* Canvas Container */
+.canvas-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    overflow: hidden;
+}
+
+.page-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: white;
+    border-bottom: 1px solid #e0e6ed;
+    font-size: 14px;
+    color: #2c3e50;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    flex-wrap: wrap;
+    gap: 16px;
+    position: relative;
+    z-index: 100; /* Para ficar acima do overlay de loading */
+}
+
+.page-info-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.page-counter {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8f9fa;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #e0e6ed;
+}
+
+.zoom-btn {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #667eea;
+    background: white;
+    color: #667eea;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.zoom-btn:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.page-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-nav button {
+    padding: 10px 16px;
+    border: 1px solid #667eea;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 100px;
+    white-space: nowrap;
+    overflow: visible;
+}
+
+.page-nav button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.5);
+}
+
+.page-nav button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.page-nav input[type="number"] {
+    width: 60px;
+    padding: 8px 12px;
+    border: 1px solid #e0e6ed;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    background: white;
+    color: #2c3e50;
+    transition: all 0.2s ease;
+}
+
+.page-nav input[type="number"]:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.canvas-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    overflow: auto;
+    background: transparent;
+    position: relative;
+}
+
+.canvas-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle, rgba(102, 126, 234, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+}
+
+#pdf-canvas {
+    border: 2px solid #e0e6ed;
+    border-radius: 12px;
+    box-shadow: 
+        0 20px 60px rgba(0,0,0,0.15),
+        0 8px 20px rgba(102, 126, 234, 0.2),
+        inset 0 0 0 1px rgba(255,255,255,0.5);
+    background: white;
+    cursor: crosshair;
+    max-width: 100%;
+    max-height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: block;
+    margin: 0 auto;
+    /* Melhorar renderização para evitar flash branco */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+    /* Garantir que o canvas sempre tenha fundo branco */
+    background-color: white !important;
+}
+
+#pdf-canvas:hover {
+    box-shadow: 
+        0 24px 70px rgba(0,0,0,0.2),
+        0 12px 28px rgba(102, 126, 234, 0.3),
+        inset 0 0 0 1px rgba(255,255,255,0.5);
+    border-color: #667eea;
+}
+
+#pdf-canvas:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 
+        0 24px 70px rgba(0,0,0,0.2),
+        0 12px 28px rgba(102, 126, 234, 0.3),
+        0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Property Panel */
+.property-panel {
+    position: fixed;
+    top: 200px; /* Movido para baixo para não sobrepor os botões */
+    right: 32px;
+    width: 320px;
+    background: white;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 
+        0 10px 40px rgba(0,0,0,0.12),
+        0 4px 16px rgba(102, 126, 234, 0.15);
+    z-index: 50; /* Reduzido para não interferir com os botões */
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    pointer-events: none; /* Não interfere com cliques quando invisível */
+}
+
+.property-panel.visible {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto; /* Permite cliques quando visível */
+}
+
+.property-panel h4 {
+    margin: 0;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-bottom: none;
+    font-size: 16px;
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.element-properties {
+    padding: 24px;
+}
+
+.property-group {
+    margin-bottom: 20px;
+}
+
+.property-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.property-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #e0e6ed;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.property-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.btn-danger {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(245, 87, 108, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(245, 87, 108, 0.4);
+}
+
+.btn-danger:active {
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .pdf-toolbar {
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 12px 16px;
+        min-height: auto;
+    }
+    
+    .tool-group {
+        gap: 2px;
+        padding: 0 4px;
+    }
+    
+    .tool-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+    
+    .tool-btn-text {
+        min-width: 70px;
+        height: 36px;
+        padding: 6px 10px;
+        font-size: 12px;
+        gap: 4px;
+    }
+    
+    .tool-btn-text svg {
+        width: 12px;
+        height: 12px;
+    }
+    
+    .page-info {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+    
+    .page-info-left {
+        justify-content: space-between;
+    }
+    
+    .page-nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .page-nav button {
+        padding: 8px 12px;
+        font-size: 12px;
+        min-width: 80px;
+        gap: 6px;
+    }
+    
+    .page-nav input[type="number"] {
+        width: 50px;
+        padding: 6px 8px;
+    }
+    
+    .zoom-controls {
+        padding: 4px 8px;
+    }
+    
+    .zoom-btn {
+        width: 24px;
+        height: 24px;
+        font-size: 12px;
+    }
+    
+    .property-panel {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
+        margin-top: 20px;
+        z-index: 10; /* Reduzido para mobile */
+        pointer-events: auto; /* Sempre clicável em mobile */
+    }
+    
+    .canvas-wrapper {
+        padding: 10px;
+    }
+    
+    #pdf-canvas {
+        border-radius: 8px;
+    }
+}
+
+/* Para telas muito pequenas */
+@media (max-width: 480px) {
+    .pdf-toolbar {
+        padding: 8px 12px;
+        gap: 2px;
+    }
+    
+    .tool-group {
+        gap: 1px;
+        padding: 0 2px;
+    }
+    
+    .tool-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+    
+    .tool-btn-text {
+        min-width: 60px;
+        height: 32px;
+        padding: 4px 8px;
+        font-size: 11px;
+        gap: 3px;
+    }
+    
+    .tool-btn-text svg {
+        width: 10px;
+        height: 10px;
+    }
+    
+    .page-nav button {
+        padding: 6px 8px;
+        font-size: 11px;
+        min-width: 70px;
+        gap: 4px;
+    }
+    
+    .page-nav input[type="number"] {
+        width: 40px;
+        padding: 4px 6px;
+        font-size: 12px;
+    }
+}
+
+/* Scrollbars */
+.canvas-wrapper::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+.canvas-wrapper::-webkit-scrollbar-track {
+    background: #f1f3f4;
+    border-radius: 6px;
+}
+
+.canvas-wrapper::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 6px;
+}
+
+.canvas-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Loading states */
+.pdf-editor-container.loading {
+    position: relative;
+}
+
+.pdf-editor-container.loading::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(4px);
+    z-index: 5; /* Reduzido para não sobrepor os botões */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none; /* Permite cliques através do overlay */
+}
+
+.pdf-editor-container.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(102, 126, 234, 0.2);
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    animation: spin 0.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    transform: translate(-50%, -50%);
+    z-index: 6; /* Reduzido para não sobrepor os botões */
+    pointer-events: none; /* Permite cliques através do spinner */
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* PDF Editor specific animations */
+.fade-in {
+    animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px) scale(0.95);
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Ripple effect */
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Pulse animation for active tool */
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(255, 255, 255, 0);
+    }
+}
+
+/* Selection highlighting */
+.selected-element {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* Sidebar integration (if in web tools) */
+.web-tools-section .pdf-editor-container {
+    height: 80vh;
+    max-height: 800px;
+}
+
+#pdf-canvas-editor.hidden {
+    display: none !important;
+}
+
+#pdf-canvas-editor.loading {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Input de imagem oculto - prevenir scroll */
+#pdf-image-input {
+    position: fixed !important;
+    top: -9999px !important;
+    left: -9999px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}

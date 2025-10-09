@@ -1,24 +1,53 @@
+# ToolHub - PHP Version
+# Ignorar arquivos temporários e de sistema
+
+# Dados da aplicação (podem conter dados sensíveis)
+php-version/api/data/tools.json
+
 # Logs
-logs
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+error.log
+access.log
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# Arquivos temporários do sistema
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db
+desktop.ini
+
+# Arquivos de backup
+*.bak
+*.backup
+*.tmp
+
+# Arquivos de configuração local (se houver)
+php-version/config.local.php
+
+# Cache do PHP
+*.cache
+opcache/
+
+# Arquivos do editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Arquivos de desenvolvimento
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Diretórios de dependências (caso seja adicionado no futuro)
+vendor/
+composer.lock
+
+# Arquivos de deploy
+deploy.sh
+.deployment
+
+# Arquivos específicos do servidor
+.htpasswd
+.htaccess.backup
