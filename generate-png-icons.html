@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gerador de Ícones PNG - ToolHub</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        canvas { border: 1px solid #ccc; margin: 10px; }
+        button { padding: 10px 20px; margin: 5px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #5a6fd8; }
+        .icon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .icon-item { text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Gerador de Ícones PNG - ToolHub</h1>
+    <p>Clique nos botões abaixo para gerar e baixar ícones PNG para Linux:</p>
+    
+    <div class="icon-grid">
+        <div class="icon-item">
+            <canvas id="icon16" width="16" height="16"></canvas>
+            <br>
+            <button onclick="downloadIcon('icon16', 'toolhub-16x16.png')">Download 16x16</button>
+        </div>
+        
+        <div class="icon-item">
+            <canvas id="icon32" width="32" height="32"></canvas>
+            <br>
+            <button onclick="downloadIcon('icon32', 'toolhub-32x32.png')">Download 32x32</button>
+        </div>
+        
+        <div class="icon-item">
+            <canvas id="icon48" width="48" height="48"></canvas>
+            <br>
+            <button onclick="downloadIcon('icon48', 'toolhub-48x48.png')">Download 48x48</button>
+        </div>
+        
+        <div class="icon-item">
+            <canvas id="icon64" width="64" height="64"></canvas>
+            <br>
+            <button onclick="downloadIcon('icon64', 'toolhub-64x64.png')">Download 64x64</button>
+        </div>
+        
+        <div class="icon-item">
+            <canvas id="icon128" width="128" height="128"></canvas>
+            <br>
+            <button onclick="downloadIcon('icon128', 'toolhub-128x128.png')">Download 128x128</button>
+        </div>
+        
+        <div class="icon-item">
+            <canvas id="icon256" width="256" height="256"></canvas>
+            <br>
+            <button onclick="downloadIcon('icon256', 'toolhub-256x256.png')">Download 256x256</button>
+        </div>
+    </div>
+    
+    <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+        <h3>📋 Instruções para Kubuntu:</h3>
+        <ol>
+            <li>Baixe todos os ícones PNG</li>
+            <li>Execute o script de instalação: <code>bash install-kubuntu.sh</code></li>
+            <li>Reinicie o sistema ou faça logout/login</li>
+            <li>Procure por "ToolHub" no menu de aplicações</li>
+        </ol>
+        
+        <h3>🔧 Comandos manuais (se o script não funcionar):</h3>
+        <pre style="background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; overflow-x: auto;">
+# Criar diretórios
+mkdir -p ~/.local/share/icons/{16x16,32x32,48x48,64x64,128x128,256x256}/apps
+mkdir -p ~/.local/share/applications
+
+# Copiar ícones (substitua pelo caminho correto dos arquivos baixados)
+cp toolhub-16x16.png ~/.local/share/icons/16x16/apps/toolhub.png
+cp toolhub-32x32.png ~/.local/share/icons/32x32/apps/toolhub.png
+cp toolhub-48x48.png ~/.local/share/icons/48x48/apps/toolhub.png
+cp toolhub-64x64.png ~/.local/share/icons/64x64/apps/toolhub.png
+cp toolhub-128x128.png ~/.local/share/icons/128x128/apps/toolhub.png
+cp toolhub-256x256.png ~/.local/share/icons/256x256/apps/toolhub.png
+
+# Copiar arquivo .desktop
+cp toolhub.desktop ~/.local/share/applications/toolhub.desktop
+
+# Atualizar cache
+gtk-update-icon-cache -f -t ~/.local/share/icons
+        </pre>
+    </div>
+
+    <script>
+        function createIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            
+            // Background circle
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size/2 - 1, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Inner circle for depth
+            ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size/2 - 2, 0, 2 * Math.PI);
+            ctx.stroke();
+            
+            // Tools
+            ctx.fillStyle = 'rgba(255,255,255,0.9)';
+            
+            // Wrench handle
+            const handleWidth = size * 0.15;
+            const handleHeight = size * 0.05;
+            ctx.fillRect(size/2 - size*0.2, size/2 - handleHeight/2, handleWidth, handleHeight);
+            
+            // Wrench head
+            const headSize = size * 0.08;
+            ctx.fillRect(size/2 - size*0.05, size/2 - headSize/2, headSize, headSize);
+            
+            // Gear
+            ctx.beginPath();
+            ctx.arc(size/2 + size*0.15, size/2, size*0.08, 0, 2 * Math.PI);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(size/2 + size*0.15, size/2, size*0.03, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Text (only for larger icons)
+            if (size >= 48) {
+                ctx.fillStyle = 'white';
+                ctx.font = `bold ${size/8}px Arial`;
+                ctx.textAlign = 'center';
+                ctx.fillText('T', size/2, size*0.8);
+            }
+        }
+        
+        function downloadIcon(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        // Create all icons when page loads
+        createIcon('icon16', 16);
+        createIcon('icon32', 32);
+        createIcon('icon48', 48);
+        createIcon('icon64', 64);
+        createIcon('icon128', 128);
+        createIcon('icon256', 256);
+    </script>
+</body>
+</html>

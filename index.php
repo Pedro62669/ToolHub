@@ -8,8 +8,34 @@
     <meta name="author" content="ToolHub">
     <meta name="keywords" content="ferramentas, software, download, desenvolvimento, design, produtividade, trabalho">
     
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="ToolHub">
+    <meta name="msapplication-TileColor" content="#667eea">
+    <meta name="msapplication-config" content="browserconfig.xml">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/icons/apple-touch-icon.svg">
+    <link rel="apple-touch-icon" sizes="152x152" href="assets/images/icon-152x152.svg">
+    <link rel="apple-touch-icon" sizes="144x144" href="assets/images/icon-144x144.svg">
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/images/icon-120x120.svg">
+    <link rel="apple-touch-icon" sizes="114x114" href="assets/images/icon-114x114.svg">
+    <link rel="apple-touch-icon" sizes="76x76" href="assets/images/icon-76x76.svg">
+    <link rel="apple-touch-icon" sizes="72x72" href="assets/images/icon-72x72.svg">
+    <link rel="apple-touch-icon" sizes="60x60" href="assets/images/icon-60x60.svg">
+    <link rel="apple-touch-icon" sizes="57x57" href="assets/images/icon-57x57.svg">
+    
+    <!-- Standard Icons -->
+    <link rel="icon" type="image/svg+xml" sizes="32x32" href="assets/images/favicon-32x32.svg">
+    <link rel="icon" type="image/svg+xml" sizes="16x16" href="assets/images/favicon-16x16.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.ico">
+    
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
 </head>
 <body>
     <!-- Header -->
@@ -141,13 +167,6 @@
                             <p class="webtool-description">Geradores, calculadoras, conversores</p>
                         </div>
                     </div>
-                    <div class="webtools-category" data-webtool="youtube-tools">
-                        <div class="webtool-card">
-                            <div class="webtool-icon">📺</div>
-                            <h3 class="webtool-title">YouTube Downloader</h3>
-                            <p class="webtool-description">Baixe vídeos do YouTube em diferentes formatos</p>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Web Tool Interface -->
@@ -176,5 +195,6 @@
     <script src="assets/js/theme-manager.js"></script>
     <script src="assets/js/app.js"></script>
     <script src="assets/js/webtools.js"></script>
+    <script src="assets/js/pwa.js"></script>
 </body>
 </html>

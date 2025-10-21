@@ -8,7 +8,7 @@ session_start();
 
 // Configurações de autenticação (em produção, mova para arquivo .env)
 $admin_username = 'admin';
-$admin_password_hash = password_hash('admin123', PASSWORD_DEFAULT);
+$admin_password_hash = password_hash('DK0104', PASSWORD_DEFAULT);
 
 // Verificar se já está logado
 if (isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true) {

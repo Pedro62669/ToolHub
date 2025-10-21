@@ -1,0 +1,18 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=ToolHub
+Comment=Suas Ferramentas de Trabalho
+Exec=google-chrome --app=https://localhost/ToolHub/ --new-window
+Icon=toolhub
+StartupNotify=true
+StartupWMClass=ToolHub
+Categories=Network;WebBrowser;Office;
+Keywords=ferramentas;software;download;desenvolvimento;design;produtividade;
+MimeType=text/html;text/xml;application/xhtml+xml;application/vnd.mozilla.xul+xml;text/mml;x-scheme-handler/http;x-scheme-handler/https;
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=Abrir Nova Janela
+Exec=google-chrome --app=https://localhost/ToolHub/ --new-window
+Icon=toolhub

@@ -16,11 +16,17 @@ Uma plataforma moderna e completa desenvolvida em PHP, JavaScript, HTML e CSS pu
 
 ### 🛠️ Web Tools Profissionais
 - **Editor PDF Avançado** com 23+ funcionalidades
-- **YouTube Downloader** para vídeos e áudio
 - **Ferramentas de Texto** (contador, formatação, conversões)
 - **Ferramentas de Imagem** (redimensionar, converter, otimizar)
 - **Ferramentas de Código** (formatadores, validadores)
 - **Utilitários Diversos** (geradores, calculadoras)
+
+### 📱 Progressive Web App (PWA)
+- **Instalação nativa** em dispositivos móveis e desktop
+- **Modo offline** com cache inteligente
+- **Notificações push** (quando habilitadas)
+- **Atualizações automáticas** com service worker
+- **Interface responsiva** otimizada para PWA
 
 ## ✨ Funcionalidades Detalhadas
 
@@ -33,14 +39,6 @@ Uma plataforma moderna e completa desenvolvida em PHP, JavaScript, HTML e CSS pu
 - **Propriedades**: Cores, tamanhos, opacidade, fontes customizadas
 - **Interface**: Canvas responsivo, toolbar dinâmica, painel de propriedades
 
-### 📺 YouTube Downloader
-- **Análise de vídeos**: Título, duração, canal, thumbnail
-- **Formatos suportados**: MP4, MP3, WebM, AVI
-- **Qualidades**: 1080p, 720p, 480p, 360p, melhor disponível
-- **Validação**: URLs do YouTube com regex avançada
-- **Progresso**: Barra de progresso em tempo real
-- **API REST**: Endpoints para info e download
-- **CORS**: Configuração completa para requisições cross-origin
 
 ### 🎨 Interface e UX
 - **Design responsivo**: Mobile-first com breakpoints otimizados
@@ -92,14 +90,10 @@ ToolHub/
 ├── api/                         # Backend API
 │   ├── index.php               # Roteador da API
 │   ├── ToolService.php         # Serviço de gerenciamento de ferramentas
-│   ├── .htaccess               # Configuração de rotas limpas
-│   ├── data/                   # Dados persistidos
-│   │   └── tools.json          # Arquivo de dados das ferramentas
-│   └── youtube/                # API do YouTube Downloader
-│       ├── info.php            # Informações de vídeos
-│       ├── download.php        # Download de vídeos
-│       ├── debug.php           # Debug da API
-│       └── .htaccess           # Configuração CORS
+│   ├── manifest.json            # Manifest PWA
+│   ├── sw.js                    # Service Worker
+│   ├── browserconfig.xml        # Configuração Windows
+│   └── generate-icons.sh        # Script gerador de ícones
 └── assets/                      # Assets frontend
     ├── css/
     │   ├── style.css           # Estilos principais (2,300+ linhas)
@@ -110,7 +104,8 @@ ToolHub/
     │   ├── init.js             # Inicialização e verificação da API
     │   ├── theme-manager.js    # Gerenciador de temas
     │   ├── webtools.js         # Web Tools completas (4,000+ linhas)
-    │   └── pdf-canvas-editor.js # Editor PDF avançado
+│   │   ├── pdf-canvas-editor.js # Editor PDF avançado
+│   │   └── pwa.js              # Gerenciador PWA
     └── images/
         └── favicon.ico         # Ícone do site
 
@@ -129,10 +124,6 @@ Total: 20+ arquivos essenciais | ~8,000+ linhas de código
 ### Categorias
 - `GET /api/categories` - Lista todas as categorias
 
-### YouTube Downloader
-- `POST /api/youtube/info` - Analisa informações do vídeo
-- `POST /api/youtube/download` - Inicia download do vídeo
-- `POST /api/youtube/debug` - Debug da API (desenvolvimento)
 
 ### Utilitários
 - `POST /api/reset` - Restaura dados para o estado inicial
@@ -168,45 +159,6 @@ fetch('/ToolHub/api/tools')
     });
 ```
 
-### Analisar vídeo do YouTube
-```javascript
-fetch('/ToolHub/api/youtube/info', {
-    method: 'POST',
-    headers: {
-        'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-        url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-    })
-})
-.then(response => response.json())
-.then(data => {
-    console.log('Informações do vídeo:', data);
-});
-```
-
-### Baixar vídeo do YouTube
-```javascript
-fetch('/ToolHub/api/youtube/download', {
-    method: 'POST',
-    headers: {
-        'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-        url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-        format: 'mp4',
-        quality: '720p'
-    })
-})
-.then(response => response.blob())
-.then(blob => {
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'video.mp4';
-    a.click();
-});
-```
 
 ## 🎨 Personalização
 
@@ -233,9 +185,15 @@ Não há arquivo de configuração separado - tudo está autocontido.
 Utiliza **pdf-lib v1.17.1** via CDN (carregado no `index.php`).
 Todas as 23+ funcionalidades implementadas em `assets/js/webtools.js` e `assets/js/pdf-canvas-editor.js`.
 
-### YouTube Downloader
-API completa com validação de URLs, análise de vídeos e download em múltiplos formatos.
-Implementado em `api/youtube/` com suporte a CORS e tratamento de erros.
+### Progressive Web App (PWA)
+Implementação completa de PWA com:
+- **Service Worker** (`sw.js`) com cache inteligente
+- **Manifest** (`manifest.json`) para instalação nativa
+- **Ícones SVG** responsivos para todos os dispositivos
+- **Funcionalidades offline** com fallback inteligente
+- **Notificações push** e atualizações automáticas
+- **Interface PWA** (`assets/js/pwa.js`) com prompts de instalação
+
 
 ## 📱 Responsividade
 
@@ -286,8 +244,17 @@ A aplicação é totalmente responsiva com breakpoints:
 
 ## 📝 Changelog
 
+### v3.1.0 (Janeiro de 2025) - **PWA Implementation**
+- 🆕 **Progressive Web App** completo
+- 🆕 **Service Worker** com cache inteligente
+- 🆕 **Instalação nativa** em dispositivos
+- 🆕 **Modo offline** funcional
+- 🆕 **Notificações push** e atualizações automáticas
+- 🆕 **Ícones SVG** responsivos
+- 🔧 **Manifest PWA** otimizado
+- 🎨 **Interface PWA** com prompts de instalação
+
 ### v3.0.0 (Outubro de 2025) - **Atualização Principal**
-- 🆕 **YouTube Downloader** completo com API própria
 - 🆕 **Editor PDF Avançado** com ferramenta de caneta
 - 🆕 **Sistema de temas** (claro/escuro)
 - 🆕 **Interface responsiva** melhorada
